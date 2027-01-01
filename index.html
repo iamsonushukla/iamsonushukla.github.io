@@ -342,7 +342,7 @@ footer{
 /* SMALL VISUAL ENHANCEMENTS */
 #scroll-progress{position:fixed;top:0;left:0;width:0;height:3px;background:#c6a875;z-index:3000;transition:width .08s linear}
 .local-clock{position:absolute;top:28px;right:24px;z-index:55;color:#fff;text-align:right;font-size:10px;letter-spacing:1.5px;text-shadow:0 1px 5px #000}
-.local-clock strong{display:block;font-size:15px;letter-spacing:1px;font-weight:600;margin-top:4px}
+.local-clock strong,.local-clock .date-line{display:block;font-size:15px;letter-spacing:1px;font-weight:600;margin-top:4px}.local-clock sup{font-size:.62em;vertical-align:super;line-height:0;letter-spacing:0}
 .grid img{transition:transform .35s ease,filter .35s ease,opacity .35s ease}
 .grid img:hover{transform:scale(1.025);filter:brightness(1.08)}
 .photo-frame{position:relative;overflow:hidden;border-radius:8px;line-height:0}
@@ -375,7 +375,7 @@ footer{
 <div id="scroll-progress" aria-hidden="true"></div>
 
 <header class="hero" id="top">
-  <div class="local-clock"><span id="localDate">Date : --</span><strong id="localTime">Time : --:--</strong></div>
+  <div class="local-clock"><div class="date-line" id="localDate">Date : --</div><strong id="localTime">Time : --:--</strong></div>
   <div class="topbar">
     <div class="stack">
       <div class="menu-btn" onclick="openMenu()">
@@ -571,9 +571,13 @@ function updateLocalTime(){
   const dateEl = document.getElementById("localDate");
   if(!timeEl || !dateEl) return;
   const now = new Date();
-  dateEl.textContent = "Date : " + new Intl.DateTimeFormat("en-GB",{
-    timeZone:"Asia/Kolkata",day:"2-digit",month:"short"
-  }).format(now);
+  const parts = new Intl.DateTimeFormat("en-GB",{
+    timeZone:"Asia/Kolkata",day:"numeric",month:"short"
+  }).formatToParts(now);
+  const day = Number(parts.find(part=>part.type==="day").value);
+  const month = parts.find(part=>part.type==="month").value;
+  const suffix = (day%100>=11 && day%100<=13) ? "th" : (day%10===1 ? "st" : day%10===2 ? "nd" : day%10===3 ? "rd" : "th");
+  dateEl.innerHTML = "Date : " + day + "<sup>" + suffix + "</sup> - " + month;
   timeEl.textContent = "Time : " + new Intl.DateTimeFormat("en-GB",{
     timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:false
   }).format(now);
