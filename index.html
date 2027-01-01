@@ -136,7 +136,20 @@ img {
 .stack{
   display:flex;
   flex-direction:column;
-  gap:16px;
+  align-items:flex-start;
+  gap:14px;
+}
+.menu-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.social-username{
+  color:#fff;
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:.4px;
+  text-shadow:0 2px 4px rgba(0,0,0,.9);
 }
 
 .menu-btn{
@@ -147,8 +160,10 @@ img {
 
 .mini-icons{
   display:flex;
-  flex-direction:column;
-  gap:15px;
+  flex-direction:row;
+  align-items:center;
+  gap:18px;
+  margin-left:38px;
 }
 .mini-icons a{
   color:#fff;
@@ -378,19 +393,28 @@ footer{
   <div class="local-clock"><div class="date-line" id="localDate">Date : --</div><strong id="localTime">Time : --:--</strong></div>
   <div class="topbar">
     <div class="stack">
-      <div class="menu-btn" onclick="openMenu()">
-        <i class="fa-solid fa-bars"></i>
+      <div class="menu-row">
+        <div class="menu-btn" onclick="openMenu()" aria-label="Open menu">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+        <span class="social-username">@iamsonushukla</span>
       </div>
 
       <div class="mini-icons">
-        <a href="mailto:hello@sonushukla.in">
+        <a href="mailto:hello@sonushukla.in" aria-label="Email">
           <i class="fa-solid fa-envelope"></i>
         </a>
-        <a href="javascript:void(0)" onclick="openPayment()">
-          <i class="fa-solid fa-indian-rupee-sign"></i>
+        <a href="https://instagram.com/iamsonushukla" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
         </a>
-        <a href="https://instagram.com/iamsonushukla" target="_blank">
-          <i class="fab fa-instagram"></i>
+        <a href="https://www.facebook.com/share/1Fu8Ydfz2p/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a href="https://wa.me/917054495481?s=t" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <a href="https://x.com/iamsonushukla" target="_blank" rel="noopener noreferrer" aria-label="X">
+          <i class="fa-brands fa-x-twitter"></i>
         </a>
       </div>
     </div>
@@ -460,21 +484,6 @@ I enjoy exploring new perspectives and expressing creativity through every frame
   <div class="lb-count" id="lbCount"></div>
 </div>
 
-<div class="payment" id="payment">
-  <div class="paybox">
-    <h3>Make a Payment</h3>
-    <img src="upi-qr.png" alt="UPI QR">
-    <p><strong>UPI ID:</strong> iamsonushukla@upi</p>
-    <a href="upi://pay?pa=iamsonushukla@upi&pn=Mahesh%20Prasad%20Shukla&cu=INR">
-      Pay via UPI App
-    </a>
-    <p style="margin-top:15px; font-size:11px;">
-      Please verify banking name<br>
-      <strong>Mahesh Prasad Shukla</strong> before payment.
-    </p>
-  </div>
-</div>
-
 <script>
 // 1. DISABLE RIGHT CLICK (SECURITY)
 document.addEventListener('contextmenu', event => {
@@ -542,22 +551,11 @@ document.getElementById("lightbox").onclick = e => {
   if(e.target.id === "lightbox") closeLightbox();
 };
 
-// 5. PAYMENT LOGIC
-function openPayment(){
-  document.getElementById("payment").classList.add("active");
-}
-document.getElementById("payment").onclick = e => {
-  if(e.target.id === "payment"){
-    document.getElementById("payment").classList.remove("active");
-  }
-}
-
 // 6. ESCAPE KEY CLOSES ALL
 document.addEventListener("keydown",e=>{
   if(e.key === "Escape"){
     closeMenu();
     closeLightbox();
-    document.getElementById("payment").classList.remove("active");
   } else if(e.key === "ArrowRight" && document.getElementById("lightbox").classList.contains("active")){
     showPhoto(1);
   } else if(e.key === "ArrowLeft" && document.getElementById("lightbox").classList.contains("active")){
