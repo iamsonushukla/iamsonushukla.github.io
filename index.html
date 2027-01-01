@@ -41,16 +41,6 @@
   ]
 }
 
-// 7. LIVE LOCAL TIME (INDIA)
-function updateLocalTime(){
-  const el = document.getElementById("localTime");
-  if(el) el.textContent = new Intl.DateTimeFormat("en-IN",{
-    timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true
-  }).format(new Date());
-}
-updateLocalTime();
-setInterval(updateLocalTime,1000);
-
 </script>
 
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
@@ -572,6 +562,22 @@ document.addEventListener("keydown",e=>{
     showPhoto(-1);
   }
 });
+
+// 7. LIVE LOCAL TIME (INDIA)
+function updateLocalTime(){
+  const el = document.getElementById("localTime");
+  if(!el) return;
+  el.textContent = new Intl.DateTimeFormat("en-IN",{
+    timeZone:"Asia/Kolkata",
+    hour:"2-digit",
+    minute:"2-digit",
+    second:"2-digit",
+    hour12:true
+  }).format(new Date());
+}
+updateLocalTime();
+setInterval(updateLocalTime,1000);
+
 </script>
 
 </body>
