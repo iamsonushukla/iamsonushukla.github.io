@@ -375,7 +375,7 @@ footer{
 <div id="scroll-progress" aria-hidden="true"></div>
 
 <header class="hero" id="top">
-  <div class="local-clock"><span>LOCAL TIME · INDIA</span><strong id="localTime">--:--:--</strong></div>
+  <div class="local-clock"><span id="localDate">Date : --</span><strong id="localTime">Time : --:--</strong></div>
   <div class="topbar">
     <div class="stack">
       <div class="menu-btn" onclick="openMenu()">
@@ -567,15 +567,16 @@ document.addEventListener("keydown",e=>{
 
 // 7. LIVE LOCAL TIME (INDIA)
 function updateLocalTime(){
-  const el = document.getElementById("localTime");
-  if(!el) return;
-  el.textContent = new Intl.DateTimeFormat("en-IN",{
-    timeZone:"Asia/Kolkata",
-    hour:"2-digit",
-    minute:"2-digit",
-    second:"2-digit",
-    hour12:true
-  }).format(new Date());
+  const timeEl = document.getElementById("localTime");
+  const dateEl = document.getElementById("localDate");
+  if(!timeEl || !dateEl) return;
+  const now = new Date();
+  dateEl.textContent = "Date : " + new Intl.DateTimeFormat("en-GB",{
+    timeZone:"Asia/Kolkata",day:"2-digit",month:"short"
+  }).format(now);
+  timeEl.textContent = "Time : " + new Intl.DateTimeFormat("en-GB",{
+    timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:false
+  }).format(now);
 }
 updateLocalTime();
 setInterval(updateLocalTime,1000);
