@@ -363,8 +363,7 @@ footer{
 
 /* SMALL VISUAL ENHANCEMENTS */
 #scroll-progress{position:fixed;top:0;left:0;width:0;height:3px;background:#c6a875;z-index:3000;transition:width .08s linear}
-.local-clock{position:static;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:0;margin-top:5px;color:#ddd;text-align:left;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:300;letter-spacing:0;line-height:1.5;text-shadow:1px 1px 3px rgba(0,0,0,.8)}
-.local-clock span{display:inline-block;font:inherit}.clock-separator{white-space:pre}
+
 .grid img{transition:transform .35s ease,filter .35s ease,opacity .35s ease}
 .grid img:hover{transform:scale(1.025);filter:brightness(1.08)}
 .photo-frame{position:relative;overflow:hidden;border-radius:8px;line-height:0}
@@ -430,7 +429,6 @@ footer{
   <div class="hero-text">
     <h1>Sonu Shukla</h1>
     <p>Photographer • Editor • Graphic Designer</p>
-    <div class="local-clock"><span id="localDate">01-01-2027</span><span class="clock-separator"> / </span><span id="localTime">10:08AM</span></div>
   </div>
 </header>
 
@@ -570,24 +568,6 @@ document.addEventListener("keydown",e=>{
     showPhoto(-1);
   }
 });
-
-// 7. LIVE LOCAL DATE AND TIME (INDIA)
-function updateLocalTime(){
-  const timeEl = document.getElementById("localTime");
-  const dateEl = document.getElementById("localDate");
-  if(!timeEl || !dateEl) return;
-  const now = new Date();
-  const dateParts = new Intl.DateTimeFormat("en-GB",{
-    timeZone:"Asia/Kolkata",day:"2-digit",month:"2-digit",year:"numeric"
-  }).formatToParts(now);
-  const part = type => dateParts.find(item=>item.type===type).value;
-  dateEl.textContent = part("day")+"-"+part("month")+"-"+part("year");
-  timeEl.textContent = new Intl.DateTimeFormat("en-US",{
-    timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:true
-  }).format(now).replace(" ","");
-}
-updateLocalTime();
-setInterval(updateLocalTime,1000);
 
 </script>
 
