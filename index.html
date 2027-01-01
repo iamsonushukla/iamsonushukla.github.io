@@ -130,7 +130,7 @@ img {
 .topbar{
   position:absolute;
   top:25px;
-  left:20px;
+  left:36px;
   z-index:50;
 }
 .stack{
@@ -145,10 +145,12 @@ img {
   gap:12px;
 }
 .social-username{
+  display:inline-block;
   color:#fff;
-  font-size:14px;
-  font-weight:600;
+  font-size:15px;
+  font-weight:800;
   letter-spacing:.4px;
+  text-decoration:none;
   text-shadow:0 2px 4px rgba(0,0,0,.9);
 }
 
@@ -163,7 +165,7 @@ img {
   flex-direction:row;
   align-items:center;
   gap:18px;
-  margin-left:38px;
+  margin-left:0;
 }
 .mini-icons a{
   color:#fff;
@@ -394,27 +396,24 @@ footer{
   <div class="topbar">
     <div class="stack">
       <div class="menu-row">
-        <div class="menu-btn" onclick="openMenu()" aria-label="Open menu">
-          <i class="fa-solid fa-bars"></i>
-        </div>
-        <span class="social-username">@iamsonushukla</span>
+        <a class="social-username" href="/" aria-label="Reload Sonu Shukla website">@iamsonushukla</a>
       </div>
 
       <div class="mini-icons">
-        <a href="mailto:hello@sonushukla.in" aria-label="Email">
-          <i class="fa-solid fa-envelope"></i>
-        </a>
         <a href="https://instagram.com/iamsonushukla" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
           <i class="fa-brands fa-instagram"></i>
         </a>
-        <a href="https://www.facebook.com/share/1Fu8Ydfz2p/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-          <i class="fa-brands fa-facebook-f"></i>
+        <a href="https://x.com/iamsonushukla" target="_blank" rel="noopener noreferrer" aria-label="X">
+          <i class="fa-brands fa-x-twitter"></i>
         </a>
         <a href="https://wa.me/917054495481?s=t" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
           <i class="fa-brands fa-whatsapp"></i>
         </a>
-        <a href="https://x.com/iamsonushukla" target="_blank" rel="noopener noreferrer" aria-label="X">
-          <i class="fa-brands fa-x-twitter"></i>
+        <a href="https://www.facebook.com/share/1Fu8Ydfz2p/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a href="mailto:hello@sonushukla.in" aria-label="Email">
+          <i class="fa-solid fa-envelope"></i>
         </a>
       </div>
     </div>
