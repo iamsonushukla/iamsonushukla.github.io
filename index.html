@@ -363,8 +363,8 @@ footer{
 
 /* SMALL VISUAL ENHANCEMENTS */
 #scroll-progress{position:fixed;top:0;left:0;width:0;height:3px;background:#c6a875;z-index:3000;transition:width .08s linear}
-.local-clock{position:absolute;left:28px;right:28px;bottom:48px;z-index:55;color:#ddd;text-align:left;font-size:10px;letter-spacing:0;text-shadow:1px 1px 3px rgba(0,0,0,.8);display:flex;flex-direction:column;align-items:flex-start;gap:2px}
-.local-clock strong,.local-clock .date-line{display:block;font-family:'Montserrat',sans-serif;font-size:14px;letter-spacing:0;font-weight:300;line-height:1.5;margin:0}.local-clock sup{display:inline-block;position:relative;top:-.45em;font-size:.62em;vertical-align:baseline;line-height:0;letter-spacing:0}
+.local-clock{position:static;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:0;margin-top:5px;color:#ddd;text-align:left;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:300;letter-spacing:0;line-height:1.5;text-shadow:1px 1px 3px rgba(0,0,0,.8)}
+.local-clock span{display:inline-block;font:inherit}.clock-separator{white-space:pre}
 .grid img{transition:transform .35s ease,filter .35s ease,opacity .35s ease}
 .grid img:hover{transform:scale(1.025);filter:brightness(1.08)}
 .photo-frame{position:relative;overflow:hidden;border-radius:8px;line-height:0}
@@ -376,7 +376,7 @@ footer{
 .lb-nav{position:absolute;top:50%;transform:translateY(-50%);border:1px solid #777;background:rgba(20,20,20,.65);color:#fff;width:42px;height:42px;border-radius:50%;font-size:24px;cursor:pointer;z-index:2}
 .lb-prev{left:18px}.lb-next{right:18px}
 .lb-count{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:2px;color:#ddd}
-@media(max-width:768px){.topbar{left:28px}.social-username{font-size:19px}.mini-icons{gap:15px}.mini-icons a{font-size:19px}.local-clock{left:22px;right:22px;bottom:48px;gap:2px}.local-clock strong,.local-clock .date-line{font-size:14px}.photo-caption{opacity:1;font-size:10px;padding:20px 8px 8px}.lb-prev{left:8px}.lb-next{right:8px}}
+@media(max-width:768px){.topbar{left:28px}.social-username{font-size:19px}.mini-icons{gap:15px}.mini-icons a{font-size:19px}.local-clock{font-size:14px;margin-top:5px}.photo-caption{opacity:1;font-size:10px;padding:20px 8px 8px}.lb-prev{left:8px}.lb-next{right:8px}}
 
 </style>
 </head>
@@ -397,7 +397,7 @@ footer{
 <div id="scroll-progress" aria-hidden="true"></div>
 
 <header class="hero" id="top">
-  <div class="local-clock"><div class="date-line" id="localDate">Date : --</div><strong id="localTime">Time : --:--</strong></div>
+  
   <div class="topbar">
     <div class="stack">
       <div class="menu-row">
@@ -430,6 +430,7 @@ footer{
   <div class="hero-text">
     <h1>Sonu Shukla</h1>
     <p>Photographer • Editor • Graphic Designer</p>
+    <div class="local-clock"><span id="localDate">01-01-2027</span><span class="clock-separator"> / </span><span id="localTime">10:08AM</span></div>
   </div>
 </header>
 
@@ -570,22 +571,20 @@ document.addEventListener("keydown",e=>{
   }
 });
 
-// 7. LIVE LOCAL TIME (INDIA)
+// 7. LIVE LOCAL DATE AND TIME (INDIA)
 function updateLocalTime(){
   const timeEl = document.getElementById("localTime");
   const dateEl = document.getElementById("localDate");
   if(!timeEl || !dateEl) return;
   const now = new Date();
-  const parts = new Intl.DateTimeFormat("en-GB",{
-    timeZone:"Asia/Kolkata",day:"numeric",month:"short"
+  const dateParts = new Intl.DateTimeFormat("en-GB",{
+    timeZone:"Asia/Kolkata",day:"2-digit",month:"2-digit",year:"numeric"
   }).formatToParts(now);
-  const day = Number(parts.find(part=>part.type==="day").value);
-  const month = parts.find(part=>part.type==="month").value;
-  const suffix = (day%100>=11 && day%100<=13) ? "th" : (day%10===1 ? "st" : day%10===2 ? "nd" : day%10===3 ? "rd" : "th");
-  dateEl.innerHTML = "Date : " + day + "<sup>" + suffix + "</sup> - " + month;
-  timeEl.textContent = "Time : " + new Intl.DateTimeFormat("en-GB",{
-    timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:false
-  }).format(now);
+  const part = type => dateParts.find(item=>item.type===type).value;
+  dateEl.textContent = part("day")+"-"+part("month")+"-"+part("year");
+  timeEl.textContent = new Intl.DateTimeFormat("en-US",{
+    timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:true
+  }).format(now).replace(" ","");
 }
 updateLocalTime();
 setInterval(updateLocalTime,1000);
